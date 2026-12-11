@@ -1,0 +1,16 @@
+# Secrets — never commit
+.env
+.env.local
+*.key
+
+# Recon artifacts & tooling output (noise + sensitive)
+*.txt
+build/
+afjwt.py
+forge.py
+jwtnone.py
+scan.py
+package-lock.json
+
+# Keep the dashboard and findings (negated below)
+!docs/**

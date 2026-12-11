@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Unkskilled · Hack the Heck — Track 3 Findings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#board">Skip to findings</a>
+
+  <header class="topbar">
+    <div class="wrap row">
+      <div class="brand">
+        <span class="mark"><span>H</span></span>
+        <span class="name">Hack the Heck</span>
+        <span class="by label">Track 3 · CTF · by CodeWall</span>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <button class="active" data-sec="hero">Overview</button>
+        <button data-sec="cardsRow">Flags</button>
+        <button data-sec="board">Boxes</button>
+        <button data-sec="timelineSec">Timeline</button>
+      </nav>
+      <span class="chip">draft</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="titlerow">
+      <div>
+        <div class="label">Track 3 · Capture the Flag</div>
+        <h1 class="title-xl">Unkskilled</h1>
+        <div class="subtle"><span id="capCount">2</span> flags captured · Ana · Gareth · Khalid · Lina · Rochak</div>
+      </div>
+      <div class="deadline">
+        <span class="chip">scope c01–c10</span>
+        <div class="label" style="margin-top:8px">Deadline Fri 11 Dec, 21:30</div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-col">
+          <div class="hlabel">Boxes probed</div>
+          <div class="hstat"><div class="num" id="heroNum">10</div></div>
+          <div class="hlabel" style="margin-top:2px">Total in scope</div>
+          <div class="spark" id="spark"></div>
+          <div class="sev-legend">
+            <span class="it"><span class="dot captured"></span>Captured</span>
+            <span class="it"><span class="dot inprogress"></span>Lead</span>
+            <span class="it"><span class="dot blocked"></span>Blocked</span>
+            <span class="it"><span class="dot down"></span>Down</span>
+          </div>
+        </div>
+
+        <div class="hero-col mid">
+          <div class="radar-head">
+            <span class="hlabel">Target radar</span>
+            <span class="live"><span class="pulse"></span>Live board</span>
+          </div>
+          <div class="radar-wrap"><div class="radar" id="radar"></div></div>
+        </div>
+
+        <div class="hero-col">
+          <div class="feed" id="feed">
+            <div class="fh">
+              <span class="hlabel">Live feed</span>
+              <span class="win">session</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="cards" id="cardsRow">
+      <div class="card">
+        <h3>Flags captured <span class="arrow">↗</span></h3>
+        <div id="flagsCard"></div>
+      </div>
+      <div class="card">
+        <h3>Findings by severity <span class="arrow">↗</span></h3>
+        <div id="sevCard"></div>
+      </div>
+      <div class="card">
+        <h3>Exploit chains <span class="arrow">↗</span></h3>
+        <div id="chainCard"></div>
+      </div>
+      <div class="card">
+        <h3>Targets <span class="arrow">↗</span></h3>
+        <div id="targetCard"></div>
+      </div>
+    </section>
+
+    <!-- BOARD -->
+    <div class="section-head" id="board">
+      <h2>Box-by-box findings</h2>
+      <span class="label">click any tile for the repro chain</span>
+    </div>
+    <section class="board" id="boardGrid" aria-label="All boxes"></section>
+
+    <!-- TIMELINE -->
+    <div class="section-head" id="timelineSec">
+      <h2>Engagement timeline</h2>
+      <span class="label">recon → captures → open leads</span>
+    </div>
+    <section class="timeline" id="timeline"></section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap row">
+      <span class="label">Hack the Heck · hosted by CodeWall · Fri 11 Dec 2026 · London</span>
+      <span class="label">Findings private to the team, judges &amp; organisers · no live requests · no secrets</span>
+    </div>
+  </footer>
+
+  <!-- DRAWER -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Finding detail">
+    <button class="dclose" id="dclose" aria-label="Close">×</button>
+    <div class="dhead" id="dhead"></div>
+    <div class="dbody" id="dbody"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
